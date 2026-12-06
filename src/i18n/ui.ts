@@ -25,6 +25,8 @@ interface Strings {
   path: string;
   steps: { title: string; place: string; when: string; note?: string }[];
   switchTo: string;
+  toDark: string;
+  toLight: string;
 }
 
 export const ui: Record<Lang, Strings> = {
@@ -66,6 +68,8 @@ export const ui: Record<Lang, Strings> = {
       { title: 'Global Game Jam', place: 'MálagaJam', when: '2026', note: "K'Ho Chillam, a tower defense made in 3 days with Godot and C#." },
     ],
     switchTo: 'Español',
+    toDark: 'Dark mode',
+    toLight: 'Light mode',
   },
   es: {
     title: 'Javier Escutia, programador de gameplay e IA',
@@ -105,5 +109,7 @@ export const ui: Record<Lang, Strings> = {
       { title: 'Global Game Jam', place: 'MálagaJam', when: '2026', note: "K'Ho Chillam, un tower defense hecho en 3 días con Godot y C#." },
     ],
     switchTo: 'English',
+    toDark: 'Modo oscuro',
+    toLight: 'Modo claro',
   },
 };

@@ -12,3 +12,18 @@
   --tile: 120px;
   --band: 40px;
 }
+
+:root { color-scheme: light; --grout: rgb(23 63 156 / .13); --shine: rgb(255 255 255 / .8); }
+
+/* Dark mode: the same tiles at night. --cobalt becomes the light ink, --glaze the dark wall. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --glaze: #0a1233;
+  --glaze-lit: #101b47;
+  --cobalt: #9db8ff;
+  --cobalt-deep: #cddaff;
+  --ink: #e8ecfa;
+  --ochre-ink: #e9bb62;
+  --grout: rgb(157 184 255 / .13);
+  --shine: rgb(0 0 0 / .3);
+}

@@ -15,7 +15,6 @@ export function startWall(canvas: HTMLCanvasElement): void {
   if (!ctx) return;
 
   const css = getComputedStyle(document.documentElement);
-  const cobalt = css.getPropertyValue('--cobalt');
   const flowers = document.querySelectorAll<HTMLElement>('[data-rosette]');
   const quiet = document.querySelectorAll<HTMLElement>('[data-quiet]');
   let waves: { x: number; y: number; age: number }[] = [];
@@ -37,7 +36,6 @@ export function startWall(canvas: HTMLCanvasElement): void {
     ctx!.font = `700 13px ${css.getPropertyValue('--mono')}`;
     ctx!.textBaseline = 'middle';
     ctx!.textAlign = 'center';
-    ctx!.fillStyle = cobalt;
   }
 
   function frame(now: number) {
@@ -51,6 +49,7 @@ export function startWall(canvas: HTMLCanvasElement): void {
 
     waves = waves.filter((w) => (w.age += dt) < WAVE_LIFE);
     ctx!.clearRect(0, 0, innerWidth, innerHeight);
+    ctx!.fillStyle = css.getPropertyValue('--cobalt'); // changes with the theme
 
     for (let r = 0; r < rows; r++) {
       const y = (r + 0.5) * CELL_H;
