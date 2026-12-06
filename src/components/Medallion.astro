@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/retrato.jpg';
+interface Props { alt: string }
+const { alt } = Astro.props;
+
+// To change the portrait, replace src/assets/retrato.jpg with another square picture.
+
+const star = Array.from({ length: 32 }, (_, i) => {
+  const a = (i / 32) * Math.PI * 2 - Math.PI / 2;
+  const r = i % 2 ? 272 : 304;
+  return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`;
+}).join(' ');
+const around = Array.from({ length: 16 }, (_, i) => i * 22.5);
+---
+<div class="medallion">
+  <svg viewBox="-310 -310 620 620" aria-hidden="true">
+    <defs>
+      <g id="flower">
+        {[0, 60, 120, 180, 240, 300].map((a) => (
+          <path transform={`rotate(${a})`} d="M0-4C-8-9-7-17 0-21C7-17 8-9 0-4ZM0-7V-16" />
+        ))}
+        <circle r="4.5" />
+      </g>
+      <g id="palm">
+        <path d="M0 20C-3 8-3-6 0-24C3-6 3 8 0 20Z" />
+        <path d="M-1 14C-13 12-20 2-18-9C-10-6-4 2-1 14ZM1 14C13 12 20 2 18-9C10-6 4 2 1 14Z" />
+        <path class="scroll" d="M-4 18C-17 25-30 16-27 5C-25-2-16-1-18 6M4 18C17 25 30 16 27 5C25-2 16-1 18 6" />
+      </g>
+    </defs>
+    <polygon class="star" points={star} />
+    <polygon class="star-line" points={star} transform="scale(.972)" />
+    <circle class="ring" r="264" />
+    {around.map((a, i) => (
+      <use href={i % 2 ? '#palm' : '#flower'} class={i % 2 ? 'palm' : 'flower'} transform={`rotate(${a}) translate(0 -245)`} />
+    ))}
+    <circle class="band" r="219" />
+    <circle class="ground" r="211" />
+  </svg>
+  <div class="portrait"><Image src={photo} alt={alt} width={640} loading="eager" /></div>
+</div>
+
+<style>
+  .medallion { position: relative; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .star { fill: var(--glaze-lit); stroke: var(--cobalt); stroke-width: 4; }
+  .star-line, .ring { fill: none; stroke: var(--cobalt); stroke-width: 1.5; }
+  .flower { fill: var(--ochre); stroke: var(--cobalt); stroke-width: 1.6; }
+  .palm { fill: var(--cobalt); }
+  .scroll { fill: none; stroke: var(--cobalt); stroke-width: 2.4; stroke-linecap: round; }
+  .band { fill: var(--glaze-lit); stroke: var(--cobalt); stroke-width: 5; }
+  .ground { fill: var(--cobalt-deep); }
+  /* The inner circle: radius 211 of a 620-unit drawing. */
+  .portrait { position: absolute; inset: 15.97%; width: 68.06%; height: 68.06%; border-radius: 50%; overflow: hidden; }
+  .portrait :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>

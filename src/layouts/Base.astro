@@ -1,0 +1,55 @@
+---
+import '@fontsource/gloock/latin-400.css';
+import '@fontsource/alegreya-sans/latin-400.css';
+import '@fontsource/alegreya-sans/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const url = (l: Lang) => new URL(l === 'en' ? '/' : '/es/', Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="es" href={url('es')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={url(lang)} />
+    <link rel="icon" type="image/svg+xml" href="/tile.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <canvas id="ascii-wall" aria-hidden="true"></canvas>
+    <script>
+      import { startWall } from '../scripts/ascii/wall';
+      const canvas = document.querySelector<HTMLCanvasElement>('#ascii-wall');
+      if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) startWall(canvas);
+    </script>
+    <div class="wall">
+      <header data-quiet>
+        <nav aria-label={t.nav}>
+          <a href="https://github.com/eskiury">GitHub</a>
+          <a href="https://eskiury.itch.io">itch.io</a>
+          <a href="https://www.linkedin.com/in/javierescutia/">LinkedIn</a>
+        </nav>
+        <a href={other === 'en' ? '/' : '/es/'} lang={other} hreflang={other}>{t.switchTo}</a>
+      </header>
+      <main id="main" tabindex="-1"><slot /></main>
+      <footer>{t.legal} <a href="/licenses/fonts.txt">{t.fonts}</a></footer>
+    </div>
+  </body>
+</html>

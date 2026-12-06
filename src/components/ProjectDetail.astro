@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import TileFrame from './TileFrame.astro';
+import GitHub from '../icons/github.svg';
+import Itch from '../icons/itchdotio.svg';
+import { ui, type Lang } from '../i18n/ui';
+import { details, type Slug } from '../i18n/projects';
+
+interface Props { lang: Lang; slug: Slug; name: string; code: string; play?: string }
+const { lang, slug, name, code, play } = Astro.props;
+const t = ui[lang];
+const d = details[lang][slug];
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.webp', { eager: true });
+const shots = d.shots.map((alt, i) => ({ alt, src: files[`../assets/screens/${slug}-${i + 1}.webp`].default }));
+---
+{/* Hidden until its card is clicked: the link #slug makes this the page's :target. No JavaScript needed. */}
+<TileFrame class="detail" id={slug} labelledby={`${slug}-title`} focusable>
+  <div class="layout">
+    <div class="shots">
+      {shots.map((s) => <Image src={s.src} alt={s.alt} width={640} class:list={{ pixel: slug === 'pop-and-push' || slug === 'where-is-lola' }} />)}
+    </div>
+    <div class="text">
+      <h2 id={`${slug}-title`}>{name}</h2>
+      <p class="meta">{d.meta}{d.jam && <> <a href={d.jam.url}>{d.jam.name}</a></>}</p>
+      <p class="summary">{d.summary}</p>
+      <p class="links">
+        <a href={code}><GitHub width={22} height={22} /><span>GitHub<span class="sr">: {name}</span></span></a>
+        {play && <a href={play}><Itch width={22} height={22} /><span>itch.io<span class="sr">: {name}</span></span></a>}
+      </p>
+      <h3>{t.whatIDid}</h3>
+      <dl>
+        {d.did.map((x) => <div><dt>{x.title}</dt><dd>{x.text}</dd></div>)}
+      </dl>
+      <h3>{t.madeWith}</h3>
+      <ul>{d.tech.map((x) => <li>{x}</li>)}</ul>
+      {d.note && <p class="note">{d.note}</p>}
+    </div>
+  </div>
+  <a class="close" href="#projects">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14" stroke="currentColor" stroke-width="2.5" /></svg>
+    {t.close}<span class="sr">: {name}</span>
+  </a>
+</TileFrame>
+
+<style>
+  :global(.detail) { display: none; margin-top: 1.75rem; scroll-margin-top: 1rem; }
+  :global(.detail:target) { display: block; animation: unfold .6s cubic-bezier(.16, 1, .3, 1); }
+  :global(.detail:focus-visible) { outline: 1px solid var(--cobalt); outline-offset: 4px; }
+  @keyframes unfold { from { clip-path: inset(-10px -10px 100% -10px); } to { clip-path: inset(-10px); } }
+  .layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; padding: 1rem; }
+  .shots { display: grid; gap: 1rem; align-content: start; }
+  .shots :global(img) { display: block; width: 100%; height: auto; border: 2px solid var(--cobalt); }
+  .shots :global(.pixel) { image-rendering: pixelated; }
+  h2 { font: 400 clamp(2.25rem, 4vw, 3.25rem)/1 var(--display); color: var(--cobalt); margin: 0; padding-right: 7rem; }
+  .meta { font: 500 .9375rem/1.5 var(--mono); color: var(--ochre-ink); margin: .5rem 0 0; }
+  .summary { font-size: 1.3125rem; line-height: 1.4; max-width: 60ch; margin: 1rem 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 0; }
+  .links a { display: inline-flex; align-items: center; gap: .625rem; padding: .75rem 1.125rem; font: 500 1rem/1 var(--mono); text-decoration: none; background: var(--cobalt); color: var(--glaze-lit); transition: background-color .2s; }
+  .links a:hover { background: var(--cobalt-deep); }
+  h3 { font: 400 1.5rem/1.1 var(--display); color: var(--cobalt); margin: 2rem 0 .75rem; }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem 2rem; }
+  dt { font-weight: 700; font-size: 1.1875rem; line-height: 1.25; }
+  dd { margin: .25rem 0 0; line-height: 1.4; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; font: 500 .9375rem/1 var(--mono); }
+  li { border: 1px solid var(--cobalt); padding: .5rem .75rem; }
+  .note { font-size: 1rem; margin: 1.25rem 0 0; }
+  .close { position: absolute; top: 1.5rem; right: 2.25rem; display: inline-flex; align-items: center; gap: .5rem; padding: .75rem; font: 500 1rem/1 var(--mono); background: var(--glaze-lit); }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 3.5rem 0 0; }
+    .text { order: -1; }
+    h2 { padding-right: 0; }
+    .close { top: 1rem; right: 2rem; }
+  }
+</style>

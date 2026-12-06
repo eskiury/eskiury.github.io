@@ -1,0 +1,30 @@
+---
+interface Props { class?: string; id?: string; labelledby: string; focusable?: boolean }
+const { class: cls, id, labelledby, focusable } = Astro.props;
+---
+<section class:list={['tile-frame', cls]} id={id} aria-labelledby={labelledby} tabindex={focusable ? -1 : undefined}>
+  {['tl', 'tr', 'br', 'bl'].map((c) => (
+    <svg class={`corner ${c}`} viewBox="0 0 40 40" aria-hidden="true">
+      <path class="leaf" d="M3 3C18 3 25 9 25 25C9 25 3 18 3 3Z" />
+      <path d="M6 30C6 36 13 37 14 32C14 28 9 29 10 32M30 6C36 6 37 13 32 14C28 14 29 9 32 10" />
+    </svg>
+  ))}
+  <slot />
+</section>
+
+<style>
+  .tile-frame {
+    position: relative;
+    padding: 1.5rem;
+    background: var(--glaze-lit);
+    border: 3px solid var(--cobalt);
+    outline: 1px solid var(--cobalt);
+    outline-offset: 4px;
+  }
+  .corner { position: absolute; width: 30px; height: 30px; fill: none; stroke: var(--cobalt); stroke-width: 2; }
+  .leaf { fill: var(--cobalt); }
+  .tl { top: 0; left: 0; }
+  .tr { top: 0; right: 0; rotate: 90deg; }
+  .br { bottom: 0; right: 0; rotate: 180deg; }
+  .bl { bottom: 0; left: 0; rotate: 270deg; }
+</style>

@@ -1,0 +1,14 @@
+:root {
+  --glaze: #efeee6;
+  --glaze-lit: #f8f7f1;
+  --cobalt: #173f9c;
+  --cobalt-deep: #0b1b54;
+  --ink: #101f55;
+  --ochre: #d39a33;      /* ornament only: too light for text */
+  --ochre-ink: #79500c;
+  --display: 'Gloock', Georgia, serif;
+  --body: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+  --tile: 120px;
+  --band: 40px;
+}

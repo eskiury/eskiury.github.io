@@ -1,0 +1,15 @@
+---
+interface Props { place: string; label: string }
+const { place, label } = Astro.props;
+const cup = [' _____ ', '(|   |)', ' \\___/ ', '  _|_  '].join('\n');
+---
+<p class="trophy">
+  <span aria-hidden="true" class="cup">{cup}</span><span aria-hidden="true" class="place">{place}</span>
+  <span class="sr">{label}</span>
+</p>
+
+<style>
+  .trophy { position: relative; display: flex; justify-content: center; align-items: end; gap: .5rem; margin: .5rem 0 0; color: var(--ochre-ink); }
+  .cup { white-space: pre; text-align: left; font: 700 .8125rem/1 var(--mono); }
+  .place { font: 400 2.25rem/1 var(--display); }
+</style>

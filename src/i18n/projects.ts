@@ -1,0 +1,119 @@
+import type { Lang } from './ui';
+
+// Texts of the panel that opens when a project is clicked. Keep both languages in step.
+export interface Detail {
+  meta: string;
+  jam?: { name: string; url: string }; // shown as a link after meta
+  summary: string;
+  did: { title: string; text: string }[];
+  tech: string[];
+  shots: [string, string]; // description of each screenshot, for people who cannot see it
+  note?: string;
+}
+
+export type Slug = 'alienai' | 'bommbamia' | 'pop-and-push' | 'where-is-lola';
+
+export const details: Record<Lang, Record<Slug, Detail>> = {
+  en: {
+    alienai: {
+      meta: "Bachelor's final project, 10/10 with Honors",
+      summary: 'A prototype inspired by Alien: Isolation. The alien hunts you on its own, while a director behind the scenes decides when to turn up the pressure and when to let you breathe.',
+      did: [
+        { title: 'A director that sets the pace', text: 'It measures tension using how close the alien is and whether it can see you. When tension peaks, the alien backs off for a while. Every so often it also gets a rough hint of where you are.' },
+        { title: 'Vision in four zones', text: 'Written in C++. Crouching makes you harder to spot and running makes it easier. Pointing your flashlight at the alien is a bad idea too.' },
+        { title: 'Tools for designers', text: 'Angles, ranges and sensitivity live in a Data Asset, and you can draw the vision cones on screen. The alien can be tuned without opening the code.' },
+        { title: 'Behavior with State Trees', text: 'They decide what the alien does at each moment, like checking out a noise or chasing you.' },
+      ],
+      tech: ['Unreal Engine 5', 'C++', 'State Trees', 'Data Assets', 'Blueprints'],
+      shots: ['The alien in front of the player, with its debug vision shapes drawn in green.', 'Top view of the alien with its vision cones in different colors.'],
+      note: 'Academic project, not affiliated with the Alien franchise.',
+    },
+    bommbamia: {
+      meta: 'Team project, Lead AI Programmer',
+      summary: 'A Bomberman-style game running on a C++17 engine we made ourselves. I led the AI, so if a bot corners you, sorry, that one is on me.',
+      did: [
+        { title: 'Bots that weigh their options', text: 'With Utility AI, each bot scores what it could do (flee, attack, clear a path or grab a power-up) and picks the best option.' },
+        { title: 'A sense of danger', text: 'I programmed how each bot works out its risk from nearby bombs and enemies.' },
+        { title: 'One AI, three ways to play', text: 'Bots fight in the classic mode, come back to stun the survivors after dying, and go after territory in paint mode.' },
+        { title: 'Finding the way', text: 'A* pathfinding made from scratch for the grid. The AI also has a time limit, so it does not hog the frame.' },
+      ],
+      tech: ['C++17', 'OpenGL', 'Custom engine and ECS', 'Utility AI', 'A*'],
+      shots: ['Paint mode: four players color the floor with their explosions.', 'Classic mode: four players in a maze of barrels.'],
+    },
+    'pop-and-push': {
+      meta: 'Team project, 8th place in',
+      jam: { name: 'GBRetroDev’25: Heroes of ASM 2', url: 'https://itch.io/jam/gbretrodev25' },
+      summary: 'A Game Boy arcade game written in assembly. You have a 4 MHz processor, 8 KB of video memory and a piece of corn that would rather not touch the spikes.',
+      did: [
+        { title: 'A high score that stays', text: 'It is saved in the cartridge memory (SRAM), which keeps its data with a battery. The game checks a signature first, so it never loads garbage as a score.' },
+        { title: 'Gravity without decimals', text: 'The Game Boy has no decimal numbers, so a counter adds up fractions until it is time to speed up the fall.' },
+        { title: 'Sprites on time', text: 'A small DMA routine, running from the fast memory area (HRAM), sends all the sprites to the screen hardware at once.' },
+      ],
+      tech: ['SM83 assembly', 'Game Boy', 'RGBDS', 'SRAM / MBC1', 'DMA'],
+      shots: ['Gameplay: a piece of corn between two walls of spikes, with the score in the background.', 'Title screen with an exploding corn cob and the high score.'],
+    },
+    'where-is-lola': {
+      meta: 'Team project, 12th place overall in',
+      jam: { name: 'GBRetroDev’24: Heroes of ASM', url: 'https://itch.io/jam/gbretrodev24' },
+      summary: 'A farmer, a maze and a cow that keeps turning up somewhere else. Also written in assembly, with the goal of getting the most out of every byte of VRAM.',
+      did: [
+        { title: 'A map that works twice', text: 'The same map the screen draws is used for collisions. Walls need no second copy in memory.' },
+        { title: 'Cows in random places', text: 'A pseudo-random generator picks a spot and checks that there is grass on all four tiles before placing the cow.' },
+        { title: 'Drawing at the right moment', text: 'The Game Boy blocks video memory while it draws, so the cow and the animations wait for the pause between frames (V-Blank).' },
+      ],
+      tech: ['SM83 assembly', 'Game Boy', 'RGBDS', 'VRAM', 'V-Blank'],
+      shots: ['Gameplay: the farmer walking through a maze of fences.', 'Title screen with the farmer, the cow and the barn.'],
+    },
+  },
+  es: {
+    alienai: {
+      meta: 'Trabajo de fin de grado, matrícula de honor con un 10',
+      summary: 'Un prototipo inspirado en Alien: Isolation. El alien te busca por su cuenta y, por detrás, un director decide cuándo apretar y cuándo dejarte respirar.',
+      did: [
+        { title: 'Un director que marca el ritmo', text: 'Mide la tensión según lo cerca que está el alien y si te ve. Cuando llega al máximo, el alien se aleja un rato. De vez en cuando, también le da una pista aproximada de dónde estás.' },
+        { title: 'Visión en cuatro zonas', text: 'Hecha en C++. Agachado cuesta más verte y corriendo, menos. Apuntarle con la linterna tampoco es buena idea.' },
+        { title: 'Herramientas para diseñadores', text: 'Los ángulos, las distancias y la sensibilidad están en un Data Asset, y los conos de visión se pueden dibujar en pantalla. Se puede ajustar al alien sin abrir el código.' },
+        { title: 'Comportamiento con State Trees', text: 'Deciden qué hace el alien en cada momento, como ir a mirar un ruido o perseguirte.' },
+      ],
+      tech: ['Unreal Engine 5', 'C++', 'State Trees', 'Data Assets', 'Blueprints'],
+      shots: ['El alien frente al jugador, con sus zonas de visión dibujadas en verde.', 'El alien visto desde arriba, con sus conos de visión en distintos colores.'],
+      note: 'Proyecto académico sin relación con la franquicia Alien.',
+    },
+    bommbamia: {
+      meta: 'Proyecto en equipo, responsable de IA',
+      summary: 'Un juego tipo Bomberman sobre un motor en C++17 que hicimos en el equipo. Yo llevé la IA, así que si un bot te acorrala, perdón, es cosa mía.',
+      did: [
+        { title: 'Bots que se lo piensan', text: 'Con Utility AI, cada bot puntúa lo que puede hacer (huir, atacar, abrirse paso o coger un power-up) y elige lo mejor.' },
+        { title: 'Sentido del peligro', text: 'Programé cómo calcula cada bot el riesgo que corre según las bombas y los enemigos que tiene cerca.' },
+        { title: 'Una IA para tres formas de jugar', text: 'Los bots pelean en el modo clásico, vuelven para aturdir a los que quedan cuando mueren y van a por el terreno en el modo pintura.' },
+        { title: 'Encontrar el camino', text: 'Un A* hecho desde cero para la cuadrícula del mapa. Además, la IA tiene un tiempo límite para no comerse el frame.' },
+      ],
+      tech: ['C++17', 'OpenGL', 'Motor y ECS propios', 'Utility AI', 'A*'],
+      shots: ['Modo pintura: cuatro jugadores colorean el suelo con sus explosiones.', 'Modo clásico: cuatro jugadores en un laberinto de barriles.'],
+    },
+    'pop-and-push': {
+      meta: 'Proyecto en equipo, 8.º puesto en',
+      jam: { name: 'GBRetroDev’25: Heroes of ASM 2', url: 'https://itch.io/jam/gbretrodev25' },
+      summary: 'Un arcade para Game Boy escrito en ensamblador. Hay un procesador de 4 MHz, 8 KB de memoria de vídeo y un maíz que prefiere no tocar los pinchos.',
+      did: [
+        { title: 'Un récord que no se pierde', text: 'Se guarda en la memoria del cartucho (SRAM), que aguanta gracias a una pila. Antes de leerlo, el juego comprueba una firma para no cargar basura como puntuación.' },
+        { title: 'Gravedad sin decimales', text: 'La Game Boy no tiene números decimales, así que un contador va sumando fracciones hasta que toca acelerar la caída.' },
+        { title: 'Los sprites, a tiempo', text: 'Una pequeña rutina de DMA, que se ejecuta desde la zona de memoria rápida (HRAM), envía todos los sprites de golpe.' },
+      ],
+      tech: ['Ensamblador SM83', 'Game Boy', 'RGBDS', 'SRAM / MBC1', 'DMA'],
+      shots: ['Partida: un maíz entre dos paredes de pinchos, con la puntuación de fondo.', 'Pantalla de título con una mazorca explotando y el récord.'],
+    },
+    'where-is-lola': {
+      meta: 'Proyecto en equipo, 12.º puesto en la general de',
+      jam: { name: 'GBRetroDev’24: Heroes of ASM', url: 'https://itch.io/jam/gbretrodev24' },
+      summary: 'Un granjero, un laberinto y una vaca que cada vez aparece en un sitio. También está en ensamblador, con la idea de aprovechar cada byte de la VRAM.',
+      did: [
+        { title: 'Un mapa que vale por dos', text: 'El mismo mapa que se dibuja en pantalla sirve para las colisiones. Así no hace falta otra copia de las paredes en memoria.' },
+        { title: 'Vacas donde menos te lo esperas', text: 'Un generador pseudoaleatorio elige un sitio y comprueba que haya hierba en las cuatro casillas antes de poner la vaca.' },
+        { title: 'Dibujar en el momento justo', text: 'La Game Boy bloquea la memoria de vídeo mientras dibuja, así que la vaca y las animaciones esperan a la pausa entre fotogramas (V-Blank).' },
+      ],
+      tech: ['Ensamblador SM83', 'Game Boy', 'RGBDS', 'VRAM', 'V-Blank'],
+      shots: ['Partida: el granjero recorre un laberinto de vallas.', 'Pantalla de título con el granjero, la vaca y el granero.'],
+    },
+  },
+};
