@@ -19,7 +19,7 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const gh = 'https://github.com/eskiury';
 const projects: { slug: Slug; name: string; focus: string; award?: string; place?: string; code: string; play?: string; img: ImageMetadata }[] = [
-  { slug: 'alienai', name: 'AlienAI', focus: t.focus.alien, award: t.honors, code: `${gh}/AlienAI`, img: alienai },
+  { slug: 'alienai', name: 'AlienAI', focus: t.focus.alien, award: t.grade, code: `${gh}/AlienAI`, img: alienai },
   { slug: 'bommbamia', name: 'BommbaMia!', focus: t.focus.bommba, code: `${gh}/BommbaMia`, play: 'https://almondstudio.itch.io/bommba-mia', img: bommbamia },
   { slug: 'pop-and-push', name: 'Pop & Push', focus: t.focus.pop, award: t.popPlace, place: '8', code: `${gh}/PopAndPush`, play: 'https://javierrhp.itch.io/pop-push', img: pop },
   { slug: 'where-is-lola', name: 'Where Is Lola?', focus: t.focus.lola, award: t.lolaPlace, place: '12', code: `${gh}/WhereIsLola`, play: 'https://pixelvault.itch.io/where-is-lola', img: lola },

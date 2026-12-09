@@ -14,7 +14,7 @@ interface Strings {
   status: string;
   projects: string;
   focus: Record<'alien' | 'bommba' | 'pop' | 'lola', string>;
-  honors: string;
+  grade: string;
   popPlace: string;
   lolaPlace: string;
   legal: string;
@@ -52,7 +52,7 @@ export const ui: Record<Lang, Strings> = {
       pop: 'Game Boy game for the GBRetroDev’25 jam',
       lola: 'Game Boy game for the GBRetroDev’24 jam',
     },
-    honors: '10/10 with Honors',
+    grade: 'Graded 10/10',
     popPlace: '8th place',
     lolaPlace: '12th place overall',
     legal: 'This site uses no cookies or tracking. The games shown were made for study or jams, several of them in a team. All trademarks belong to their owners.',
@@ -63,8 +63,8 @@ export const ui: Record<Lang, Strings> = {
     path: 'My path',
     steps: [
       { title: "Master's in Game Development", place: 'Complutense University of Madrid', when: 'In progress' },
-      { title: 'Degree in Multimedia Engineering', place: 'University of Alicante', when: 'Graduated June 2026', note: 'Final project, AlienAI: 10/10 with Honors.' },
-      { title: 'Unreal Engine internship', place: 'GGTech', when: 'July to September 2024', note: 'Gameplay prototype pitched to Riot Games. I worked on character controllers and NPCs in C++ and Blueprints.' },
+      { title: 'Degree in Multimedia Engineering', place: 'University of Alicante', when: 'Graduated June 2026', note: 'Final project, AlienAI: graded 10/10.' },
+      { title: 'Unreal Engine internship', place: 'GGTech', when: 'July to September 2024', note: 'Augmented reality project for Riot Games. I built AI, animations and gameplay mechanics in Blueprints (Unreal Engine 4.27).' },
       { title: 'Global Game Jam', place: 'MálagaJam', when: '2026', note: "K'Ho Chillam, a tower defense made in 3 days with Godot and C#." },
     ],
     switchTo: 'Español',
@@ -93,7 +93,7 @@ export const ui: Record<Lang, Strings> = {
       pop: 'Juego de Game Boy para la jam GBRetroDev’25',
       lola: 'Juego de Game Boy para la jam GBRetroDev’24',
     },
-    honors: 'Matrícula, 10/10',
+    grade: 'Nota: 10/10',
     popPlace: '8.º puesto',
     lolaPlace: '12.º puesto en la general',
     legal: 'Esta web no usa cookies ni rastreadores. Los juegos que ves se hicieron para estudios o jams, varios de ellos en equipo. Las marcas son de sus dueños.',
@@ -104,8 +104,8 @@ export const ui: Record<Lang, Strings> = {
     path: 'Mi camino',
     steps: [
       { title: 'Máster en Desarrollo de Videojuegos', place: 'Universidad Complutense de Madrid', when: 'En curso' },
-      { title: 'Grado en Ingeniería Multimedia', place: 'Universidad de Alicante', when: 'Graduado en junio de 2026', note: 'Trabajo final, AlienAI: matrícula de honor con un 10.' },
-      { title: 'Prácticas con Unreal Engine', place: 'GGTech', when: 'De julio a septiembre de 2024', note: 'Prototipo de gameplay presentado a Riot Games. Trabajé en controladores de personaje y NPC con C++ y Blueprints.' },
+      { title: 'Grado en Ingeniería Multimedia', place: 'Universidad de Alicante', when: 'Graduado en junio de 2026', note: 'Trabajo final, AlienAI: un 10.' },
+      { title: 'Prácticas con Unreal Engine', place: 'GGTech', when: 'De julio a septiembre de 2024', note: 'Proyecto de realidad aumentada para Riot Games. Hice IA, animaciones y mecánicas de juego con Blueprints (Unreal Engine 4.27).' },
       { title: 'Global Game Jam', place: 'MálagaJam', when: '2026', note: "K'Ho Chillam, un tower defense hecho en 3 días con Godot y C#." },
     ],
     switchTo: 'English',
