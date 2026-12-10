@@ -20,7 +20,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
       summary: 'A prototype inspired by Alien: Isolation. The alien hunts you on its own, while a director behind the scenes decides when to turn up the pressure and when to let you breathe.',
       did: [
         { title: 'A director that sets the pace', text: 'It measures tension using how close the alien is and whether it can see you. When tension peaks, the alien backs off for a while. Every so often it also gets a rough hint of where you are.' },
-        { title: 'Vision in four zones', text: 'Written in C++. Crouching makes you harder to spot and running makes it easier. Pointing your flashlight at the alien is a bad idea too.' },
+        { title: 'Vision in four zones', text: 'Written in C++. Crouching makes you harder to spot and running makes it easier. Using the flashlight raises the tension and makes noise.' },
         { title: 'Tools for designers', text: 'Angles, ranges and sensitivity live in a Data Asset, and you can draw the vision cones on screen. The alien can be tuned without opening the code.' },
         { title: 'Behavior with State Trees', text: 'They decide what the alien does at each moment, like checking out a noise or chasing you.' },
       ],
@@ -55,7 +55,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
     'where-is-lola': {
       meta: 'Team project, 12th place overall in',
       jam: { name: 'GBRetroDev’24: Heroes of ASM', url: 'https://itch.io/jam/gbretrodev24' },
-      summary: 'A farmer, a maze and a cow that keeps turning up somewhere else. Also written in assembly, with the goal of getting the most out of every byte of VRAM.',
+      summary: 'A farmer, a maze and a cow that keeps turning up somewhere else. Also written in Game Boy assembly.',
       did: [
         { title: 'Movement', text: 'Every entity stores a direction on each axis, and one routine goes through all of them and moves them.' },
         { title: 'Cows in random places', text: 'A pseudo-random generator picks a spot and checks that there is grass on all four tiles before placing the cow.' },
@@ -71,7 +71,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
       summary: 'Un prototipo inspirado en Alien: Isolation. El alien te busca por su cuenta y, por detrás, un director decide cuándo apretar y cuándo dejarte respirar.',
       did: [
         { title: 'Un director que marca el ritmo', text: 'Mide la tensión según lo cerca que está el alien y si te ve. Cuando llega al máximo, el alien se aleja un rato. De vez en cuando, también le da una pista aproximada de dónde estás.' },
-        { title: 'Visión en cuatro zonas', text: 'Hecha en C++. Agachado cuesta más verte y corriendo, menos. Apuntarle con la linterna tampoco es buena idea.' },
+        { title: 'Visión en cuatro zonas', text: 'Hecha en C++. Agachado cuesta más verte y corriendo, menos. Usar la linterna sube la tensión y hace ruido.' },
         { title: 'Herramientas para diseñadores', text: 'Los ángulos, las distancias y la sensibilidad están en un Data Asset, y los conos de visión se pueden dibujar en pantalla. Se puede ajustar al alien sin abrir el código.' },
         { title: 'Comportamiento con State Trees', text: 'Deciden qué hace el alien en cada momento, como ir a mirar un ruido o perseguirte.' },
       ],
@@ -106,7 +106,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
     'where-is-lola': {
       meta: 'Proyecto en equipo, 12.º puesto en la general de',
       jam: { name: 'GBRetroDev’24: Heroes of ASM', url: 'https://itch.io/jam/gbretrodev24' },
-      summary: 'Un granjero, un laberinto y una vaca que cada vez aparece en un sitio. También está en ensamblador, con la idea de aprovechar cada byte de la VRAM.',
+      summary: 'Un granjero, un laberinto y una vaca que cada vez aparece en un sitio. También está escrito en ensamblador de Game Boy.',
       did: [
         { title: 'El movimiento', text: 'Cada entidad guarda hacia dónde va en cada eje, y una sola rutina las recorre todas y las mueve.' },
         { title: 'Vacas donde menos te lo esperas', text: 'Un generador pseudoaleatorio elige un sitio y comprueba que haya hierba en las cuatro casillas antes de poner la vaca.' },
