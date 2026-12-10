@@ -25,7 +25,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
         { title: 'Behavior with State Trees', text: 'They decide what the alien does at each moment, like checking out a noise or chasing you.' },
       ],
       tech: ['Unreal Engine 5', 'C++', 'State Trees', 'Data Assets', 'Blueprints'],
-      shots: ['The alien in front of the player, with its debug vision shapes drawn in green.', 'Top view of the alien with its vision cones in different colors.'],
+      shots: ['The alien walks to the hint the director sent (a magenta sphere), with the State Tree debugger open beside the game.', 'The alien faces the player with its four vision zones drawn in colour and a detection percentage above it.'],
       note: 'Academic project, not affiliated with the Alien franchise.',
     },
     bommbamia: {
@@ -38,7 +38,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
         { title: 'Finding the way', text: 'A* pathfinding made from scratch for the grid. The AI also has a time limit, so it does not hog the frame.' },
       ],
       tech: ['C++17', 'OpenGL', 'Custom engine and ECS', 'Utility AI', 'A*'],
-      shots: ['Paint mode: four players color the floor with their explosions.', 'Classic mode: four players in a maze of barrels.'],
+      shots: ['Paint mode: bombs leave each character\'s colour on the floor. Red is the player, the rest are bots.', 'Classic mode: four characters in a maze of barrels place bombs and run from the blasts.'],
     },
     'pop-and-push': {
       meta: 'Team project, 8th place in',
@@ -50,7 +50,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
         { title: 'The music', text: 'I hooked the game’s music up with gbt_player, an existing Game Boy music library.' },
       ],
       tech: ['SM83 assembly', 'Game Boy', 'RGBDS', 'VRAM', 'gbt_player'],
-      shots: ['Gameplay: a piece of corn between two walls of spikes, with the score in the background.', 'Title screen with an exploding corn cob and the high score.'],
+      shots: ['The start of a run: the corn bounces from wall to wall while the score in the background goes up.', 'Late in a run: walls full of fire, the corn gets hit and the title screen shows the new high score.'],
     },
     'where-is-lola': {
       meta: 'Team project, 12th place overall in',
@@ -62,7 +62,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
         { title: 'Drawing at the right moment', text: 'The Game Boy blocks video memory while it draws, so the cow and the animations wait for the pause between frames (V-Blank).' },
       ],
       tech: ['SM83 assembly', 'Game Boy', 'RGBDS', 'VRAM', 'V-Blank'],
-      shots: ['Gameplay: the farmer walking through a maze of fences.', 'Title screen with the farmer, the cow and the barn.'],
+      shots: ['The farmer walks through a maze of fences while the screen scrolls to follow him.', 'Piles of dung block the paths where Lola was before she moved.'],
     },
   },
   es: {
@@ -76,7 +76,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
         { title: 'Comportamiento con State Trees', text: 'Deciden qué hace el alien en cada momento, como ir a mirar un ruido o perseguirte.' },
       ],
       tech: ['Unreal Engine 5', 'C++', 'State Trees', 'Data Assets', 'Blueprints'],
-      shots: ['El alien frente al jugador, con sus zonas de visión dibujadas en verde.', 'El alien visto desde arriba, con sus conos de visión en distintos colores.'],
+      shots: ['El alien va a la pista que le ha dado el director (una esfera magenta), con el depurador del State Tree abierto al lado.', 'El alien frente al jugador, con sus cuatro zonas de visión en colores y el porcentaje de detección encima.'],
       note: 'Proyecto académico sin relación con la franquicia Alien.',
     },
     bommbamia: {
@@ -89,7 +89,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
         { title: 'Encontrar el camino', text: 'Un A* hecho desde cero para la cuadrícula del mapa. Además, la IA tiene un tiempo límite para no comerse el frame.' },
       ],
       tech: ['C++17', 'OpenGL', 'Motor y ECS propios', 'Utility AI', 'A*'],
-      shots: ['Modo pintura: cuatro jugadores colorean el suelo con sus explosiones.', 'Modo clásico: cuatro jugadores en un laberinto de barriles.'],
+      shots: ['Modo pintura: las bombas dejan el color de cada personaje en el suelo. El rojo es el jugador y el resto son bots.', 'Modo clásico: cuatro personajes en un laberinto de barriles ponen bombas y huyen de las explosiones.'],
     },
     'pop-and-push': {
       meta: 'Proyecto en equipo, 8.º puesto en',
@@ -101,7 +101,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
         { title: 'La música', text: 'Integré la música del juego con gbt_player, una librería de música para Game Boy que ya existía.' },
       ],
       tech: ['Ensamblador SM83', 'Game Boy', 'RGBDS', 'VRAM', 'gbt_player'],
-      shots: ['Partida: un maíz entre dos paredes de pinchos, con la puntuación de fondo.', 'Pantalla de título con una mazorca explotando y el récord.'],
+      shots: ['El inicio de una partida: el maíz rebota de pared a pared y la puntuación de fondo sube.', 'Al final de una partida: paredes llenas de fuego, el maíz recibe un golpe y la pantalla de título muestra el nuevo récord.'],
     },
     'where-is-lola': {
       meta: 'Proyecto en equipo, 12.º puesto en la general de',
@@ -113,7 +113,7 @@ export const details: Record<Lang, Record<Slug, Detail>> = {
         { title: 'Dibujar en el momento justo', text: 'La Game Boy bloquea la memoria de vídeo mientras dibuja, así que la vaca y las animaciones esperan a la pausa entre fotogramas (V-Blank).' },
       ],
       tech: ['Ensamblador SM83', 'Game Boy', 'RGBDS', 'VRAM', 'V-Blank'],
-      shots: ['Partida: el granjero recorre un laberinto de vallas.', 'Pantalla de título con el granjero, la vaca y el granero.'],
+      shots: ['El granjero recorre un laberinto de vallas mientras la pantalla le sigue.', 'Montones de caca cortan los caminos donde estaba Lola antes de irse.'],
     },
   },
 };

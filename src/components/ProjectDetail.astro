@@ -12,13 +12,20 @@ const { lang, slug, name, code, play } = Astro.props;
 const t = ui[lang];
 const d = details[lang][slug];
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.webp', { eager: true });
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const shots = d.shots.map((alt, i) => ({ alt, src: files[`../assets/screens/${slug}-${i + 1}.webp`].default }));
 ---
 {/* Hidden until its card is clicked: the link #slug makes this the page's :target. No JavaScript needed. */}
 <TileFrame class="detail" id={slug} labelledby={`${slug}-title`} focusable>
   <div class="layout">
     <div class="shots">
-      {shots.map((s) => <Image src={s.src} alt={s.alt} width={640} class:list={{ pixel: slug === 'pop-and-push' || slug === 'where-is-lola' }} />)}
+      {/* Gameplay loops for most visitors; a still frame of the same loop when reduced motion is on. */}
+      {shots.map((s, i) => (
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" srcset={`${base}media/shots/${slug}-${i + 1}.webp`} type="image/webp" />
+          <Image src={s.src} alt={s.alt} width={640} loading="lazy" class:list={{ pixel: slug === 'pop-and-push' }} />
+        </picture>
+      ))}
     </div>
     <div class="text">
       <h2 id={`${slug}-title`}>{name}</h2>
@@ -50,6 +57,7 @@ const shots = d.shots.map((alt, i) => ({ alt, src: files[`../assets/screens/${sl
   @keyframes unfold { from { clip-path: inset(-10px -10px 100% -10px); } to { clip-path: inset(-10px); } }
   .layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; padding: 1rem; }
   .shots { display: grid; gap: 1rem; align-content: start; }
+  .shots picture { display: block; }
   .shots :global(img) { display: block; width: 100%; height: auto; border: 2px solid var(--cobalt); }
   .shots :global(.pixel) { image-rendering: pixelated; }
   h2 { font: 400 clamp(2.25rem, 4vw, 3.25rem)/1 var(--display); color: var(--cobalt); margin: 0; padding-right: 7rem; }
